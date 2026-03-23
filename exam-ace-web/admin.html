@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPulse | Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+  <style>.admin-wrap{max-width:1240px;padding:32px 38px;}</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="screen admin-wrap">
+
+    <div class="welcome-strip">
+      <div class="wleft"><h2>Super Admin</h2><p>System-wide management and usability analytics</p></div>
+      <div class="wright"><button onclick="handleLogout()" class="btn logout">⏻ Logout</button></div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="num" id="a-stat-u">0</div><div class="lbl">Users</div></div>
+      <div class="stat-card"><div class="num" id="a-stat-q">0</div><div class="lbl">Quizzes</div></div>
+      <div class="stat-card"><div class="num" id="a-stat-r">0</div><div class="lbl">Results</div></div>
+      <div class="stat-card"><div class="num" id="a-stat-f">0</div><div class="lbl">Feedback</div></div>
+    </div>
+
+    <div class="admin-grid">
+      <!-- User database -->
+      <div class="admin-card">
+        <h3>👥 User Database</h3>
+        <div id="user-list" class="scroll-list" style="border:1.5px solid var(--border);border-radius:var(--r-sm)"></div>
+      </div>
+
+      <!-- Feedback & system actions -->
+      <div class="admin-card">
+        <h3>📝 Usability Feedback</h3>
+        <div id="admin-feedback" class="scroll-list" style="max-height:220px"></div>
+        <div style="border-top:1.5px solid var(--border);padding-top:14px;margin-top:14px">
+          <p style="font-size:.82rem;color:var(--text-2);margin-bottom:14px;line-height:1.6">Factory reset erases all data. The default admin is recreated automatically.</p>
+          <button onclick="wipeSystem()" class="btn danger full-width">⚠ Factory Reset System</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<button id="float-logout" onclick="handleLogout()">⏻ Logout</button>
+<script src="shared.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

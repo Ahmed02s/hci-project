@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPulse | My Assessments</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .student-wrap{max-width:1280px;padding:32px 38px;}
+    .student-main-grid{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start;}
+    @media(max-width:900px){.student-main-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="screen student-wrap">
+
+    <div class="welcome-strip">
+      <div class="wleft">
+        <h2 id="s-welcome">My Assessments</h2>
+        <p>Track your progress and take your quizzes below</p>
+      </div>
+      <div class="wright">
+        <button onclick="handleLogout()" class="btn logout">⏻ Logout</button>
+      </div>
+    </div>
+
+    <!-- Mood check-in (HCI: Emotional Interaction Ch.6) -->
+    <div class="mood-bar">
+      <span style="font-size:.78rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px">How are you feeling?</span>
+      <div class="mood-dots">
+        <div class="mood-dot active" data-mood="calm"     onclick="setMood('calm')"     title="Calm"></div>
+        <div class="mood-dot"        data-mood="focus"    onclick="setMood('focus')"    title="Focused"></div>
+        <div class="mood-dot"        data-mood="anxious"  onclick="setMood('anxious')"  title="Anxious"></div>
+        <div class="mood-dot"        data-mood="stressed" onclick="setMood('stressed')" title="Stressed"></div>
+      </div>
+      <span class="mood-label" id="mood-label">Feeling calm &amp; ready</span>
+      <span class="mood-tip"   id="mood-tip">Great state for assessment!</span>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card"><div class="num" id="s-stat-avail">0</div><div class="lbl">Available</div></div>
+      <div class="stat-card"><div class="num" id="s-stat-taken">0</div><div class="lbl">Completed</div></div>
+      <div class="stat-card"><div class="num" id="s-stat-avg">—</div><div class="lbl">Avg Score</div></div>
+    </div>
+
+    <!-- Streak -->
+    <div id="student-streak"></div>
+
+    <!-- Achievements -->
+    <div style="margin-bottom:18px">
+      <div class="section-label">Your Achievements</div>
+      <div id="achievements-row" style="display:flex;gap:9px;flex-wrap:wrap"></div>
+    </div>
+
+    <div class="student-main-grid">
+      <!-- Quiz list -->
+      <div>
+        <div class="section-label">Available Assessments</div>
+        <div id="quiz-list" class="quiz-grid"></div>
+      </div>
+
+      <!-- Sidebar -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <!-- History -->
+        <div class="admin-card" style="margin-top:22px">
+          <h3>📈 My History</h3>
+          <div id="s-history" class="scroll-list" style="border:1.5px solid var(--border);border-radius:var(--r-sm)"></div>
+        </div>
+
+        <!-- Leaderboard (HCI: Social Interaction Ch.5) -->
+        <div class="admin-card">
+          <h3>🏆 Leaderboard</h3>
+          <div id="leaderboard-list" class="scroll-list" style="border:1.5px solid var(--border);border-radius:var(--r-sm)"></div>
+        </div>
+
+        <!-- Usability Feedback (HCI: Data Gathering Ch.8) -->
+        <div class="feedback-widget">
+          <h4>📝 Rate Your Experience</h4>
+          <p style="font-size:.74rem;color:var(--text-3);margin-bottom:10px">Help us improve EduPulse</p>
+          <div class="rating-stars">
+            <span class="star" onclick="setRating(1)">★</span>
+            <span class="star" onclick="setRating(2)">★</span>
+            <span class="star" onclick="setRating(3)">★</span>
+            <span class="star" onclick="setRating(4)">★</span>
+            <span class="star" onclick="setRating(5)">★</span>
+          </div>
+          <textarea id="feedback-comment" placeholder="Any thoughts or suggestions? (optional)" style="min-height:52px;font-size:.8rem;margin-bottom:8px"></textarea>
+          <button onclick="submitFeedback()" class="btn primary full-width" style="font-size:.8rem;padding:9px">Submit Feedback</button>
+          <div class="feedback-sent" id="feedback-sent"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /screen -->
+</div><!-- /page-wrap -->
+
+<button id="float-logout" onclick="handleLogout()">⏻ Logout</button>
+
+<script src="shared.js"></script>
+<script src="student.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Ace System | Computer-Based Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div id="start-screen" class="screen">
+            <div class="hero-section">
+                <h1>Exam Ace <span>System</span></h1>
+                <p>Advanced Computer-Based Assessment Support</p>
+                <div class="main-actions">
+                    <button onclick="startExam()" class="btn primary">Start Mock Exam</button>
+                    <button onclick="showLecturerLogin()" class="btn secondary">Lecturer Portal</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="exam-screen" class="screen hidden">
+            <header class="exam-header">
+                <div class="status-pill" id="timer">Time: 10:00</div>
+                <div class="status-pill" id="progress-text">Question 1/0</div>
+            </header>
+            
+            <div class="progress-bar-container">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div id="question-container">
+                <h2 id="question-text">Loading question...</h2>
+                <div id="options-container" class="options-grid"></div>
+            </div>
+
+            <footer class="exam-footer">
+                <button id="next-btn" onclick="nextQuestion()" class="btn primary">Next Question</button>
+            </footer>
+        </div>
+
+        <div id="lecturer-screen" class="screen hidden">
+            <h2>Admin Dashboard</h2>
+            <div class="form-container">
+                <input type="text" id="new-q" placeholder="Enter Question text">
+                <div class="options-inputs">
+                    <input type="text" id="opt-a" placeholder="Option A">
+                    <input type="text" id="opt-b" placeholder="Option B">
+                    <input type="text" id="opt-c" placeholder="Option C">
+                    <input type="text" id="opt-d" placeholder="Option D">
+                </div>
+                <select id="correct-opt">
+                    <option value="">-- Select Correct Answer --</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                </select>
+                <textarea id="new-explain" placeholder="Explanation for students"></textarea>
+                <div class="admin-btns">
+                    <button onclick="addQuestion()" class="btn primary">Save Question</button>
+                    <button onclick="location.reload()" class="btn secondary">Exit Dashboard</button>
+                </div>
+            </div>
+            <div id="status-msg"></div>
+        </div>
+
+        <div id="result-screen" class="screen hidden">
+            <h2>Exam Complete</h2>
+            <div class="score-card">
+                <div class="score-circle">
+                    <span id="final-score">0</span>%
+                </div>
+                <p id="feedback-text"></p>
+            </div>
+            
+            <div id="review-area"></div>
+
+            <div class="result-actions">
+                <button onclick="location.reload()" class="btn secondary">Home</button>
+                <button onclick="exportResults()" class="btn primary">Download Report</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPulse | Sign In</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #auth-screen{max-width:480px;overflow:hidden;padding:0;}
+    .auth-hero{background:linear-gradient(145deg,var(--teal) 0%,#095a5e 55%,#071e20 100%);padding:46px 42px 42px;position:relative;overflow:hidden;}
+    .auth-hero::before{content:'';position:absolute;top:-50px;right:-50px;width:220px;height:220px;border-radius:50%;border:2px solid rgba(255,255,255,.08);}
+    .auth-hero::after{content:'';position:absolute;bottom:-60px;left:-30px;width:160px;height:160px;border-radius:50%;border:2px solid rgba(255,255,255,.05);}
+    .auth-hero-inner{position:relative;z-index:1;}
+    .brand{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+    .brand-icon{width:50px;height:50px;border-radius:15px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:26px;backdrop-filter:blur(12px);border:1.5px solid rgba(255,255,255,.22);box-shadow:0 4px 16px rgba(0,0,0,.2);}
+    .brand h1{font-size:1.9rem;font-weight:800;color:#fff;letter-spacing:-1.2px;line-height:1;}
+    .brand h1 span{color:var(--amber-2);font-weight:400;}
+    .auth-hero p{color:rgba(255,255,255,.65);font-size:.84rem;margin-bottom:18px;}
+    .hero-chips{display:flex;gap:7px;flex-wrap:wrap;}
+    .chip{font-size:.67rem;font-weight:700;padding:4px 11px;border-radius:20px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.18);letter-spacing:.3px;}
+    .auth-body{padding:32px 36px 36px;}
+    .auth-tabs{display:flex;background:var(--surf-2);border-radius:var(--r-sm);padding:4px;margin-bottom:26px;gap:3px;border:1.5px solid var(--border);}
+    .tab-btn{flex:1;padding:10px;border:none;background:none;border-radius:6px;cursor:pointer;font-family:inherit;font-size:.875rem;font-weight:500;color:var(--text-3);transition:var(--t) var(--ease);}
+    .tab-btn.active{background:var(--surf);color:var(--teal);box-shadow:var(--sh);font-weight:700;}
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+  <div id="auth-screen" class="screen">
+    <div class="auth-hero">
+      <div class="auth-hero-inner">
+        <div class="brand">
+          <div class="brand-icon">🎓</div>
+          <h1>Edu<span>Pulse</span></h1>
+        </div>
+        <p>Emotionally-aware digital assessment platform</p>
+        
+      </div>
+    </div>
+
+    <div class="auth-body">
+      <div class="auth-tabs">
+        <button id="login-tab"  class="tab-btn active" onclick="switchAuth('login')">Sign In</button>
+        <button id="signup-tab" class="tab-btn"        onclick="switchAuth('signup')">Create Account</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="login-form">
+        <div class="form-group"><label>Email Address</label>
+          <input type="email" id="li-email" placeholder="you@email.com">
+        </div>
+        <div class="form-group"><label>Password</label>
+          <input type="password" id="li-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')handleLogin()">
+        </div>
+        <div class="form-group"><label>Role</label>
+          <select id="li-role">
+            <option value="student">Student</option>
+            <option value="lecturer">Lecturer</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </div>
+        <button onclick="handleLogin()" class="btn primary full-width" style="margin-top:4px">Sign In →</button>
+        <p style="text-align:center;margin-top:13px">
+          <a href="#" onclick="forgotPassword()" class="text-link">Forgot password?</a>
+        </p>
+      </div>
+
+      <!-- SIGNUP -->
+      <div id="signup-form" class="hidden">
+        <div class="form-group"><label>Full Name</label>
+          <input type="text" id="su-name" placeholder="Your full name">
+        </div>
+        <div class="form-group"><label>Email Address</label>
+          <input type="email" id="su-email" placeholder="you@email.com">
+        </div>
+        <div class="form-group"><label>Password (min 6 chars)</label>
+          <input type="password" id="su-pass" placeholder="••••••••">
+        </div>
+        <div class="form-group"><label>Role</label>
+          <select id="su-role">
+            <option value="student">Student</option>
+            <option value="lecturer">Lecturer</option>
+          </select>
+        </div>
+        <button onclick="handleSignup()" class="btn primary full-width" style="margin-top:4px">Create Account →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

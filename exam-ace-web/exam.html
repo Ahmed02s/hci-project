@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPulse | Assessment</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{padding:0;}
+    .page-wrap{padding:0;align-items:stretch;}
+    #exam-screen{max-width:100%;border-radius:0;box-shadow:none;border:none;min-height:100vh;display:flex;flex-direction:column;}
+    .exam-topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1.5px solid var(--border);background:var(--surf);gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:10;}
+    .exam-topbar .quiz-name{font-size:.9rem;font-weight:700;}
+    #timer{font-family:'DM Mono',monospace;font-size:1.3rem;font-weight:500;background:var(--surf-2);border:1.5px solid var(--border);padding:7px 16px;border-radius:var(--r-sm);letter-spacing:2px;min-width:92px;text-align:center;transition:all .4s var(--ease);}
+    .timer-focus{color:var(--teal)!important;border-color:var(--teal)!important;}
+    .timer-warn{color:var(--amber)!important;border-color:var(--amber)!important;background:var(--amber-light)!important;}
+    .timer-stress{color:var(--rose)!important;border-color:var(--rose)!important;background:var(--rose-light)!important;animation:pulse 1s infinite;}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+    .pb-wrap{flex:1;max-width:210px;}
+    .pb-label{font-size:.68rem;color:var(--text-3);margin-bottom:4px;text-align:right;font-weight:600;}
+    .pb-track{height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+    .pb-fill{height:100%;background:var(--teal);border-radius:3px;transition:width .4s var(--ease);}
+    .exam-encouragement{font-size:.72rem;font-weight:600;color:var(--text-3);font-style:italic;text-align:center;padding:0 12px;transition:opacity .4s;}
+    .cheat-banner{display:none;align-items:center;gap:9px;background:#fef3c7;border-bottom:2px solid var(--amber);padding:9px 22px;font-size:.8rem;font-weight:700;color:#92400e;}
+    .cheat-banner.show{display:flex;}
+    .exam-layout{display:grid;grid-template-columns:205px 1fr;flex:1;}
+    .side-panel{border-right:1.5px solid var(--border);padding:20px 16px;background:var(--surf-2);}
+    .side-panel h3{font-size:.62rem;text-transform:uppercase;letter-spacing:1px;font-weight:700;color:var(--text-3);margin-bottom:12px;}
+    .q-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
+    .grid-box{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--border);border-radius:6px;font-size:.7rem;font-weight:700;cursor:pointer;transition:all var(--t);color:var(--text-3);background:var(--surf);}
+    .grid-box:hover{border-color:var(--teal);color:var(--teal);}
+    .grid-box.current{border-color:var(--teal);background:var(--teal);color:#fff;}
+    .grid-box.answered{border-color:var(--emerald);background:var(--emerald);color:#fff;}
+    .grid-box.flagged{border-color:var(--amber);background:var(--amber);color:#fff;}
+    .grid-box.answered.flagged{background:linear-gradient(135deg,var(--emerald),var(--amber));border-color:var(--amber);}
+    .side-legend{margin-top:16px;display:flex;flex-direction:column;gap:6px;}
+    .leg{display:flex;align-items:center;gap:7px;font-size:.65rem;color:var(--text-3);}
+    .leg-dot{width:9px;height:9px;border-radius:3px;flex-shrink:0;}
+    .cog-load{margin-top:18px;padding-top:14px;border-top:1px solid var(--border);}
+    .cog-load .cl-title{font-size:.62rem;text-transform:uppercase;letter-spacing:.8px;font-weight:700;color:var(--text-3);margin-bottom:8px;}
+    .cog-gauge{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:5px;}
+    .cog-fill{height:100%;border-radius:3px;transition:width .6s var(--ease),background .6s;}
+    .cog-note{font-size:.62rem;color:var(--text-3);font-style:italic;}
+    .exam-main{padding:26px 30px;display:flex;flex-direction:column;}
+    .q-num{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--teal);margin-bottom:7px;}
+    #question-text{font-size:1.02rem;font-weight:600;line-height:1.7;margin-bottom:18px;}
+    #media-area{margin-bottom:12px;}
+    #media-area img{max-width:100%;border-radius:var(--r-sm);border:1.5px solid var(--border);}
+    .options-list{display:flex;flex-direction:column;gap:8px;}
+    .opt-label{display:flex;align-items:center;gap:13px;padding:12px 16px;border:1.5px solid var(--border);border-radius:var(--r-sm);cursor:pointer;transition:all var(--t);user-select:none;}
+    .opt-label:hover{border-color:var(--teal);background:var(--teal-light);}
+    .opt-label.selected{border-color:var(--teal);background:var(--teal-light);}
+    .opt-letter{width:30px;height:30px;border-radius:8px;background:var(--surf-2);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;transition:all var(--t);color:var(--text-3);}
+    .opt-label:hover .opt-letter,.opt-label.selected .opt-letter{background:var(--teal);border-color:var(--teal);color:#fff;}
+    .opt-text{font-size:.875rem;font-weight:500;flex:1;}
+    input[type="radio"]{display:none;}
+    .exam-footer{display:flex;align-items:center;justify-content:space-between;padding:16px 30px;border-top:1.5px solid var(--border);gap:12px;background:var(--surf);}
+    .exam-footer-left{display:flex;gap:9px;}
+    .countdown-overlay{position:fixed;inset:0;background:linear-gradient(145deg,var(--teal) 0%,#095a5e 60%,#071e20 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:2000;color:#fff;}
+    .countdown-num{font-family:'DM Mono',monospace;font-size:7rem;font-weight:500;line-height:1;animation:countPop .6s var(--spring);}
+    @keyframes countPop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+    .countdown-label{font-size:.9rem;opacity:.7;letter-spacing:2px;font-weight:700;text-transform:uppercase;}
+    .countdown-quiz{font-size:1.1rem;font-weight:700;opacity:.85;}
+    .countdown-tip{font-size:.78rem;opacity:.6;font-style:italic;max-width:300px;text-align:center;}
+    @media(max-width:768px){.exam-layout{grid-template-columns:1fr;}.side-panel{border-right:none;border-bottom:1.5px solid var(--border);}}
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+  <div id="exam-screen" class="screen">
+    <div id="cheat-banner" class="cheat-banner"></div>
+    <div class="exam-topbar">
+      <span class="quiz-name" id="exam-quiz-name">Assessment</span>
+      <div id="exam-encouragement" class="exam-encouragement"></div>
+      <div style="display:flex;align-items:center;gap:13px">
+        <div class="pb-wrap">
+          <div class="pb-label" id="pb-label">1 / 10</div>
+          <div class="pb-track"><div class="pb-fill" id="pb-fill" style="width:0%"></div></div>
+        </div>
+        <div id="timer" class="timer-focus">00:00</div>
+      </div>
+    </div>
+
+    <div class="exam-layout">
+      <aside class="side-panel">
+        <h3>Question Map</h3>
+        <div id="question-grid" class="q-grid"></div>
+        <div class="side-legend">
+          <div class="leg"><div class="leg-dot" style="background:var(--teal)"></div>Current</div>
+          <div class="leg"><div class="leg-dot" style="background:var(--emerald)"></div>Answered</div>
+          <div class="leg"><div class="leg-dot" style="background:var(--amber)"></div>Flagged</div>
+          <div class="leg"><div class="leg-dot" style="background:var(--border)"></div>Unanswered</div>
+        </div>
+        <!-- Cognitive Load Gauge (HCI: Cognitive Aspects Ch.4) -->
+        <div class="cog-load">
+          <div class="cl-title">Cognitive Load</div>
+          <div class="cog-gauge"><div class="cog-fill" id="cog-fill" style="width:0%"></div></div>
+          <div class="cog-note" id="cog-note">Low — you're in control</div>
+        </div>
+      </aside>
+
+      <main class="exam-main">
+        <div class="q-num" id="q-num">Question 1 of 10</div>
+        <h2 id="question-text">Loading…</h2>
+        <div id="media-area"></div>
+        <form id="options-form" class="options-list" onsubmit="return false"></form>
+      </main>
+    </div>
+
+    <div class="exam-footer">
+      <div class="exam-footer-left">
+        <button onclick="toggleFlag()" class="btn secondary">🚩 Flag</button>
+        <button onclick="prevQuestion()" class="btn secondary">← Back</button>
+      </div>
+      <button onclick="nextQuestion()" class="btn primary">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="exam.js"></script>
+</body>
+</html>
